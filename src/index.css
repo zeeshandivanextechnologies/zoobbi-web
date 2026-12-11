@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@theme {
+  --font-sans: 'Hanken Grotesk', sans-serif;
+  --color-primary: #0e373b;
+  --color-primary-light: #185d64;
+  --color-surface: #f8fafb;
+  --color-surface-container: #edeef0;
+  --color-surface-bright: #ffffff;
+  --color-outline: #e5e7eb;
+  --color-accent-red: #e74c3c;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-softer: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+@layer base {
+  body {
+    font-family: 'Hanken Grotesk', sans-serif;
+    background-color: #f8fafb;
+    color: #111827;
+  }
+}
+
+/* Explicit fallback helper classes */
+.bg-surface {
+  background-color: #f8fafb !important;
+}
+
+.bg-surface-container {
+  background-color: #edeef0 !important;
+}
+
+.text-primary {
+  color: #0e373b !important;
+}
+
+.bg-primary {
+  background-color: #0e373b !important;
+}
+
+.border-primary {
+  border-color: #0e373b !important;
+}
+
+/* Custom Scrollbar Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
